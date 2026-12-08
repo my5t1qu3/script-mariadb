@@ -1,13 +1,25 @@
+=======================
 ambil kontrak berjalan
-SELECT kode_vendor,no_kontrak,judul_pekerjaan,tipe_kontrak,tgl_mulai_kontrak, tgl_akhir_kontrak FROM `NEP_KTR_KONTRAK` WHERE KODE_KANTOR='45A' AND (kode_tender LIKE '2025%' OR kode_tender LIKE '2026%')
+=======================
+SELECT kode_vendor,kode_tender,no_kontrak,judul_pekerjaan,tipe_kontrak,tgl_mulai_kontrak,tgl_akhir_kontrak
+FROM NEP_KTR_KONTRAK 
+WHERE KODE_KANTOR='45A' 
+AND (kode_tender LIKE '2025%' OR kode_tender LIKE '2026%' ) 
+AND no_kontrak IS NOT NULL
 
+
+
+===============
 seluruh vendor
+===============
 select kode_vendor,nama_vendor from NEP.`NEP_VENDOR`
 
-
+================
 daftar pengadaan
- SELECT KODE_TENDER, JUDUL_PEKERJAAN 
-  FROM `NEP_PDN_TENDER` a
+=================
+ SELECT KODE_TENDER, JUDUL_PEKERJAAN ,
+ (select kegiatan_id from NEP_PDN_PERENCANAAN WHERE KODE_PERENCANAAN=A.KODE_PERENCANAAN)KEGIATAN_ID
+  FROM `NEP_PDN_TENDER` A
 WHERE kode_kantor='45A'
 AND (KODE_TENDER LIKE  '2025%' 
 OR KODE_TENDER LIKE  '2026%')
